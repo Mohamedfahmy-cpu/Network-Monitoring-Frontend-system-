@@ -3,8 +3,8 @@ NETPULSE - FRONTEND STARTER
 
 Files:
 - index.html
-- css/style.css
-- js/dashboard.js
+css/style.css
+js/dashboard.js
 
 How to run:
 1. Extract the ZIP file.
