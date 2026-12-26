@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Network Monitoring | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Network Monitor home">
+        <span class="brand-mark"><i class="signal-icon">⌁</i></span>
+        <span class="brand-copy"><strong>Net<span>Pulse</span></strong><small>NETWORK MONITOR</small></span>
+      </a>
+
+      <div class="nav-label" data-en="WORKSPACE" data-ar="مساحة العمل">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span><span data-en="Overview" data-ar="نظرة عامة">Overview</span></button>
+        <button class="nav-item" data-page="devices"><span class="nav-icon">▣</span><span data-en="Devices" data-ar="الأجهزة">Devices</span><span class="nav-count">14</span></button>
+        <button class="nav-item" data-page="topology"><span class="nav-icon">⌘</span><span data-en="Network Topology" data-ar="مخطط الشبكة">Network Topology</span></button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">⚑</span><span data-en="Faults & Alerts" data-ar="الأعطال والتنبيهات">Faults & Alerts</span><span class="nav-count danger-count">3</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span><span data-en="Network Analytics" data-ar="تحليلات الشبكة">Network Analytics</span></button>
+        <button class="nav-item" data-page="performance"><span class="nav-icon">◴</span><span data-en="System Performance" data-ar="أداء الجهاز">System Performance</span></button>
+        <button class="nav-item" data-page="logs"><span class="nav-icon">≡</span><span data-en="Event Logs" data-ar="سجل الأحداث">Event Logs</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="pulse-dot"></span>
+          <div><strong data-en="Demo environment" data-ar="بيئة تجريبية">Demo environment</strong><small data-en="Backend not connected" data-ar="الخادم غير متصل">Backend not connected</small></div>
+        </div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span data-en="Settings" data-ar="الإعدادات">Settings</span></button>
+        <div class="profile">
+          <div class="avatar">NM</div>
+          <div><strong data-en="Network Admin" data-ar="مسؤول الشبكة">Network Admin</strong><small data-en="Local dashboard" data-ar="لوحة محلية">Local dashboard</small></div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu icon-button" id="menuBtn" aria-label="Open menu">☰</button>
+          <div><div class="eyebrow" data-en="NETWORK OPERATIONS CENTER" data-ar="مركز عمليات الشبكة">NETWORK OPERATIONS CENTER</div><h1 id="pageTitle" data-en="Overview" data-ar="نظرة عامة">Overview</h1></div>
+        </div>
+        <div class="top-actions">
+          <div class="system-status"><span class="pulse-dot"></span><span data-en="Monitoring active (demo)" data-ar="المراقبة نشطة (تجريبي)">Monitoring active (demo)</span></div>
+          <button class="icon-button" id="languageBtn" title="Switch language">ع</button>
+          <button class="icon-button" id="themeBtn" title="Switch theme">☾</button>
+          <button class="icon-button notification-button" id="notificationBtn" title="Notifications">♧<i></i></button>
+          <div class="top-avatar">NM</div>
+        </div>
+      </header>
+
+      <section class="page-content" id="overviewPage">
+        <div class="welcome-row">
+          <div><h2 data-en="Network overview" data-ar="ملخص الشبكة">Network overview</h2><p data-en="Monitor your network health and infrastructure at a glance." data-ar="تابع حالة الشبكة والبنية التحتية من مكان واحد.">Monitor your network health and infrastructure at a glance.</p></div>
+          <div class="updated-label"><span class="live-dot"></span><span data-en="Sample data · Updated just now" data-ar="بيانات تجريبية · تم التحديث الآن">Sample data · Updated just now</span></div>
+        </div>
+
+        <div class="demo-notice"><span>ⓘ</span><span data-en="Demo mode: values below are illustrative only. Live monitoring will be enabled after connecting the Python backend and GNS3." data-ar="الوضع التجريبي: الأرقام أدناه للتوضيح فقط. ستبدأ المراقبة الفعلية بعد ربط Python وGNS3.">Demo mode: values below are illustrative only. Live monitoring will be enabled after connecting the Python backend and GNS3.</span></div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span data-en="Connected devices" data-ar="الأجهزة المتصلة">Connected devices</span><span class="stat-icon green">▣</span></div><div class="stat-value">12 <small>/ 14</small></div><div class="stat-foot"><span class="status-text good">● <span data-en="Online" data-ar="متصل">Online</span></span><span data-en="85.7% of devices" data-ar="85.7% من الأجهزة">85.7% of devices</span></div><div class="mini-track"><span style="width:85.7%;background:#22c55e"></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span data-en="Disconnected" data-ar="الأجهزة المنفصلة">Disconnected</span><span class="stat-icon red">▧</span></div><div class="stat-value">02</div><div class="stat-foot"><span class="status-text bad">● <span data-en="Offline" data-ar="غير متصل">Offline</span></span><span data-en="Needs attention" data-ar="تحتاج إلى متابعة">Needs attention</span></div><div class="mini-track"><span style="width:14.3%;background:#ef4444"></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span data-en="Active faults" data-ar="الأعطال النشطة">Active faults</span><span class="stat-icon amber">⚑</span></div><div class="stat-value">03</div><div class="stat-foot"><span class="status-text warn">● <span data-en="Investigate" data-ar="تحتاج للفحص">Investigate</span></span><span data-en="1 critical · 2 warning" data-ar="حرج واحد · تحذيران">1 critical · 2 warning</span></div><div class="mini-track"><span style="width:32%;background:#f59e0b"></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span data-en="Network health" data-ar="سلامة الشبكة">Network health</span><span class="stat-icon blue">⌁</span></div><div class="stat-value">98.5<small>%</small></div><div class="stat-foot"><span class="status-text good">● <span data-en="Healthy" data-ar="مستقرة">Healthy</span></span><span data-en="Illustrative score" data-ar="مؤشر توضيحي">Illustrative score</span></div><div class="mini-track"><span style="width:98.5%;background:#3b82f6"></span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel traffic-panel">
+            <div class="panel-heading"><div><h3 data-en="Network traffic" data-ar="حركة مرور الشبكة">Network traffic</h3><p data-en="Illustrative bandwidth activity" data-ar="نشاط النطاق الترددي التوضيحي">Illustrative bandwidth activity</p></div><select class="period-select" id="trafficPeriod"><option data-en="Last 6 hours" data-ar="آخر 6 ساعات">Last 6 hours</option><option data-en="Last 24 hours" data-ar="آخر 24 ساعة">Last 24 hours</option><option data-en="Last 7 days" data-ar="آخر 7 أيام">Last 7 days</option></select></div>
+            <div class="traffic-legend"><span><i class="legend-dot blue-dot"></i><span data-en="Download" data-ar="تنزيل">Download</span> <strong>8.4 Mbps</strong></span><span><i class="legend-dot cyan-dot"></i><span data-en="Upload" data-ar="رفع">Upload</span> <strong>2.1 Mbps</strong></span></div>
+            <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+          </article>
+
+          <article class="panel health-panel">
+            <div class="panel-heading"><div><h3 data-en="Network availability" data-ar="توفر الشبكة">Network availability</h3><p data-en="Overall uptime estimate" data-ar="تقدير وقت التشغيل الكلي">Overall uptime estimate</p></div><span class="subtle-badge">24H</span></div>
+            <div class="availability"><div class="donut" style="--value:98.5"><div><strong>98.5%</strong><small data-en="Availability" data-ar="التوفر">Availability</small></div></div></div>
+            <div class="availability-legend"><span><i class="legend-dot green-dot"></i><span data-en="Available" data-ar="متاح">Available</span><b>98.5%</b></span><span><i class="legend-dot red-dot"></i><span data-en="Unavailable" data-ar="غير متاح">Unavailable</span><b>1.5%</b></span></div>
+          </article>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <article class="panel devices-panel">
+            <div class="panel-heading"><div><h3 data-en="Device status" data-ar="حالة الأجهزة">Device status</h3><p data-en="Recently monitored devices" data-ar="الأجهزة التي تمت مراقبتها مؤخراً">Recently monitored devices</p></div><button class="text-button" data-open="devices" data-en="View all →" data-ar="عرض الكل ←">View all →</button></div>
+            <div class="table-scroll"><table><thead><tr><th data-en="DEVICE" data-ar="الجهاز">DEVICE</th><th>IP ADDRESS</th><th data-en="STATUS" data-ar="الحالة">STATUS</th><th data-en="LATENCY" data-ar="زمن الاستجابة">LATENCY</th></tr></thead><tbody>
+              <tr><td><span class="device-symbol router">R</span><span class="device-name">Core-Router</span></td><td>192.168.1.1</td><td><span class="pill online">● Online</span></td><td>4 ms</td></tr>
+              <tr><td><span class="device-symbol switch">S</span><span class="device-name">Main-Switch</span></td><td>192.168.1.2</td><td><span class="pill online">● Online</span></td><td>2 ms</td></tr>
+              <tr><td><span class="device-symbol pc">P</span><span class="device-name">Lab-PC-01</span></td><td>192.168.1.10</td><td><span class="pill online">● Online</span></td><td>8 ms</td></tr>
+              <tr><td><span class="device-symbol pc">P</span><span class="device-name">Lab-PC-04</span></td><td>192.168.1.14</td><td><span class="pill offline">● Offline</span></td><td>—</td></tr>
+            </tbody></table></div>
+          </article>
+          <article class="panel alerts-panel">
+            <div class="panel-heading"><div><h3 data-en="Recent alerts" data-ar="أحدث التنبيهات">Recent alerts</h3><p data-en="Latest detected events" data-ar="آخر الأحداث المكتشفة">Latest detected events</p></div><button class="text-button" data-open="alerts" data-en="See all →" data-ar="عرض الكل ←">See all →</button></div>
+            <div class="alert-list">
+              <div class="alert-item"><span class="alert-symbol critical">!</span><div><strong data-en="Device unreachable" data-ar="تعذر الوصول إلى الجهاز">Device unreachable</strong><p>Lab-PC-04 · 192.168.1.14</p><small data-en="2 minutes ago" data-ar="قبل دقيقتين">2 minutes ago</small></div><span class="severity critical-text">CRITICAL</span></div>
+              <div class="alert-item"><span class="alert-symbol warning">!</span><div><strong data-en="High response time" data-ar="ارتفاع زمن الاستجابة">High response time</strong><p>Access-Switch-02 · 192.168.1.3</p><small data-en="12 minutes ago" data-ar="قبل 12 دقيقة">12 minutes ago</small></div><span class="severity warning-text">WARNING</span></div>
+              <div class="alert-item"><span class="alert-symbol warning">!</span><div><strong data-en="Packet loss detected" data-ar="تم اكتشاف فقدان حزم">Packet loss detected</strong><p>Gateway · 192.168.1.1</p><small data-en="25 minutes ago" data-ar="قبل 25 دقيقة">25 minutes ago</small></div><span class="severity warning-text">WARNING</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="content-grid performance-grid">
+          <article class="panel performance-card">
+            <div class="panel-heading"><div><h3 data-en="Host system performance" data-ar="أداء الجهاز المحلي">Host system performance</h3><p data-en="This computer only · Demo readings" data-ar="هذا الكمبيوتر فقط · قراءات تجريبية">This computer only · Demo readings</p></div><span class="host-tag">LOCAL HOST</span></div>
+            <div class="meter-row"><div class="meter-copy"><span class="meter-icon cpu-icon">▥</span><div><strong>CPU</strong><small data-en="Processor utilization" data-ar="استخدام المعالج">Processor utilization</small></div></div><strong class="meter-value" id="cpuValue">34%</strong></div>
+            <div class="meter-track"><span id="cpuBar" style="width:34%"></span></div>
+            <div class="meter-row"><div class="meter-copy"><span class="meter-icon ram-icon">▤</span><div><strong>RAM</strong><small data-en="Memory utilization" data-ar="استخدام الذاكرة">Memory utilization</small></div></div><strong class="meter-value" id="ramValue">62%</strong></div>
+            <div class="meter-track ram-track"><span id="ramBar" style="width:62%"></span></div>
+            <div class="memory-foot"><span data-en="Available memory" data-ar="الذاكرة المتاحة">Available memory</span><strong id="ramAvailable">3.0 GB <small data-en="(demo)" data-ar="(تجريبي)">(demo)</small></strong></div>
+          </article>
+          <article class="panel latency-card">
+            <div class="panel-heading"><div><h3 data-en="Network quality" data-ar="جودة الشبكة">Network quality</h3><p data-en="Sample diagnostic indicators" data-ar="مؤشرات تشخيصية تجريبية">Sample diagnostic indicators</p></div></div>
+            <div class="quality-metrics"><div><span data-en="Average latency" data-ar="متوسط الاستجابة">Average latency</span><strong>8.4 <small>ms</small></strong><em class="good-text" data-en="Normal" data-ar="طبيعي">Normal</em></div><div><span data-en="Packet loss" data-ar="فقدان الحزم">Packet loss</span><strong>0.2<small>%</small></strong><em class="good-text" data-en="Low" data-ar="منخفض">Low</em></div><div><span data-en="Jitter" data-ar="تذبذب التأخير">Jitter</span><strong>1.8 <small>ms</small></strong><em class="good-text" data-en="Stable" data-ar="مستقر">Stable</em></div></div>
+          </article>
+        </div>
+        <footer class="footer"><span>NetPulse · Network Monitoring & Fault Detection</span><span data-en="Academic project interface · Demo mode" data-ar="واجهة مشروع أكاديمي · وضع تجريبي">Academic project interface · Demo mode</span></footer>
+      </section>
+
+      <section class="placeholder-page hidden" id="placeholderPage">
+        <div class="placeholder-icon">⌘</div><h2 id="placeholderTitle">Devices</h2><p data-en="This section is prepared for the next development stage." data-ar="هذا القسم جاهز لإضافته في مرحلة التطوير القادمة.">This section is prepared for the next development stage.</p><span class="subtle-badge" data-en="Frontend structure ready" data-ar="هيكل الواجهة جاهز">Frontend structure ready</span>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
